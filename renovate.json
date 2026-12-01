@@ -7,15 +7,11 @@
   ],
   "customManagers": [
     {
-      "matchStrings": [
-        "portainer_tag:\\s+\"(?<currentValue>.*?)\""
-      ],
+      "matchStrings": ["portainer_tag:\\s+\"(?<currentValue>.*?)\""],
       "depNameTemplate": "portainer/portainer-ce",
       "datasourceTemplate": "docker",
       "customType": "regex",
-      "managerFilePatterns": [
-        "/defaults/main\\.yml/"
-      ]
+      "managerFilePatterns": ["/defaults/main\\.yml/"]
     }
   ]
 }
