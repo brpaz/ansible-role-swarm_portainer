@@ -1,39 +1,21 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:best-practices",
+    "github>brpaz/renovate-config",
     ":automergeMinor",
     ":prConcurrentLimit10"
   ],
-  "labels": [
-    "dependencies"
-  ],
-  "reviewers": [
-    "brpaz"
-  ],
-  "regexManagers": [
+  "customManagers": [
     {
-      "fileMatch": [
-        "defaults/main\\.yml"
-      ],
       "matchStrings": [
         "portainer_tag:\\s+\"(?<currentValue>.*?)\""
       ],
       "depNameTemplate": "portainer/portainer-ce",
-      "datasourceTemplate": "docker"
-    }
-  ],
-  "minimumReleaseAge": "3 days",
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "labels": ["security"]
-  },
-  "osvVulnerabilityAlerts": true,
-  "packageRules": [
-    {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "github actions"
+      "datasourceTemplate": "docker",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/defaults/main\\.yml/"
+      ]
     }
   ]
 }
